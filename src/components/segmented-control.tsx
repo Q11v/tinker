@@ -41,10 +41,10 @@ export function SegmentedControl<T extends string>({
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
           className={cn(
-            "relative cursor-pointer transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full",
+            "cursor-pointer transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
             SIZES[size].item,
             value === option.value
-              ? "text-accent-cool bg-accent-cool/10 font-medium after:bg-accent-cool"
+              ? "text-accent-cool bg-accent-cool/10 font-medium"
               : "text-muted-foreground hover:bg-surface-hover hover:text-foreground"
           )}
         >
