@@ -104,17 +104,14 @@ export function VerdictCard({
   const tone = TONE[verdict.tone]
 
   return (
-    <div
-      aria-live="polite"
-      className={cn("flex flex-col gap-3 rounded-[16px] border p-4", tone.box)}
-    >
+    <div aria-live="polite" className={cn("flex flex-col gap-2 border-b px-4 py-3.5", tone.box)}>
       <div className="flex items-center gap-2.5">
         <span className={cn("size-[9px] shrink-0 rounded-full", tone.dot)} />
-        <p className={cn("text-[15px] font-semibold", tone.ink)}>{verdict.title}</p>
-        {verdict.badge ? (
+        <p className={cn("text-[13.5px] font-semibold", tone.ink)}>{verdict.title}</p>
+        {verdict.badge && verdict.badge !== verdict.title ? (
           <span
             className={cn(
-              "ml-auto shrink-0 rounded-[5px] px-2 py-0.5 font-mono text-[11px]",
+              "ml-auto shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px]",
               tone.chip
             )}
           >

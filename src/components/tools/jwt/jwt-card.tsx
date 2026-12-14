@@ -48,6 +48,6 @@ export function JwtCard({
   )
 }
 
-/** 标题栏里的文字按钮：设计稿里是一段冷色小字，不是带框的按钮 */
+/** 标题栏操作：描边矩形与图标，区别于切换控件和静态标签。 */
 export const cardAction =
-  "text-accent-cool hover:text-accent-cool hover:bg-surface-hover h-auto rounded-[6px] px-1.5 py-0.5 text-xs font-normal [&_svg]:hidden"
+  "text-foreground/85 hover:text-foreground hover:bg-surface-hover border-border hover:border-border-hover h-7 cursor-pointer gap-1.5 rounded-[6px] border px-2 text-xs font-normal [&_svg]:size-3"

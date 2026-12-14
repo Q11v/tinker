@@ -9,4 +9,4 @@ export function JwtToolbar({ children }: { children: React.ReactNode }) {
 
 /** 工具条右端的描边小按钮（示例 Token / 清空） */
 export const toolbarButton =
-  "hover:border-border-hover text-foreground/85 hover:text-foreground rounded-[8px] border px-[11px] py-[5px] text-xs transition-colors disabled:pointer-events-none disabled:opacity-50"
+  "hover:border-border-hover hover:bg-surface-hover text-foreground/85 hover:text-foreground inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[6px] border px-2.5 text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"

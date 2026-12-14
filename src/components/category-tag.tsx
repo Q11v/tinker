@@ -5,7 +5,7 @@ export function CategoryTag({ children, className }: { children: string; classNa
   return (
     <span
       className={cn(
-        "text-muted-foreground shrink-0 rounded-[5px] border px-[7px] py-0.5 font-mono text-[10px] leading-4 tracking-[0.08em]",
+        "text-muted-foreground bg-muted/60 shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] leading-4 tracking-[0.08em]",
         className
       )}
     >

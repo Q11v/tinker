@@ -1,6 +1,6 @@
 "use client"
 
-import { Loader2, Sparkles } from "lucide-react"
+import { Loader2, Plus, Sparkles } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 
@@ -9,7 +9,7 @@ import { JsonTokens } from "@/components/json-block"
 import { SegmentedControl } from "@/components/segmented-control"
 import { HighlightedTextarea } from "@/components/tools/jwt/highlighted-textarea"
 import { cardAction, JwtCard } from "@/components/tools/jwt/jwt-card"
-import { JwtToolbar } from "@/components/tools/jwt/jwt-toolbar"
+import { JwtToolbar, toolbarButton } from "@/components/tools/jwt/jwt-toolbar"
 import { SecretInput } from "@/components/tools/jwt/secret-input"
 import { TokenPreview } from "@/components/tools/jwt/token-preview"
 import { Button } from "@/components/ui/button"
@@ -206,8 +206,9 @@ export function SignPanel({
                   parsed.ok &&
                   setPayloadText(JSON.stringify(applyChip(chip, parsed.value), null, 2))
                 }
-                className="hover:border-border-hover hover:bg-surface-hover rounded-full border px-[11px] py-[5px] font-mono text-[11.5px] transition-colors disabled:pointer-events-none disabled:opacity-50"
+                className={cn(toolbarButton, "font-mono text-[11.5px]")}
               >
+                <Plus className="size-3" aria-hidden />
                 {text.chips[chip]}
               </button>
             ))}

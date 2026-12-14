@@ -1,6 +1,6 @@
 "use client"
 
-import { KeyRound } from "lucide-react"
+import { FlaskConical, KeyRound, Trash2 } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 
@@ -62,7 +62,7 @@ export function DecodePanel({
   const text = dict.jwtTool.decode
   const modifier = useModifierKey()
   const nowSeconds = useNowSeconds()
-  const [payloadView, setPayloadView] = useState<PayloadView>("claims")
+  const [payloadView, setPayloadView] = useState<PayloadView>("json")
 
   const result = useMemo(() => decodeToken(token), [token])
   const decoded = result.ok ? result.value : null
@@ -106,6 +106,7 @@ export function DecodePanel({
         <span className="text-muted-foreground text-[12.5px] max-lg:hidden">{text.hint}</span>
         <div className="ml-auto flex items-center gap-2">
           <button type="button" onClick={onSample} className={toolbarButton}>
+            <FlaskConical className="size-3" aria-hidden />
             {text.sample}
           </button>
           <button
@@ -114,6 +115,7 @@ export function DecodePanel({
             disabled={!token}
             className={toolbarButton}
           >
+            <Trash2 className="size-3" aria-hidden />
             {dict.common.clear}
           </button>
         </div>
@@ -214,8 +216,8 @@ export function DecodePanel({
                       value={payloadView}
                       onChange={setPayloadView}
                       options={[
-                        { value: "claims" as const, label: text.viewClaims },
                         { value: "json" as const, label: text.viewJson },
+                        { value: "claims" as const, label: text.viewClaims },
                       ]}
                     />
                     {payloadView === "json" ? (
@@ -242,17 +244,16 @@ export function DecodePanel({
             </JwtCard>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-3.5">
-            <VerdictCard signature={signature} checks={checks} alg={alg} />
+          <div className="min-w-0">
             <SignatureCard
               alg={alg}
               secret={secret}
               onSecretChange={onSecretChange}
               base64Secret={base64Secret}
               onBase64SecretChange={onBase64SecretChange}
-              signature={signature}
+              summary={<VerdictCard signature={signature} checks={checks} alg={alg} />}
+              checks={<ChecksList checks={checks} alg={alg} nowSeconds={nowSeconds} />}
             />
-            <ChecksList signature={signature} checks={checks} alg={alg} nowSeconds={nowSeconds} />
           </div>
         </div>
       )}

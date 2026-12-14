@@ -457,22 +457,13 @@ export const en: Dictionary = {
       base64Secret: "Base64-encoded secret",
       show: "Show",
       hide: "Hide",
-      matched: "Matches the signature",
-      mismatched: "Doesn't match",
-      verifying: "Checking…",
     },
 
     checks: {
-      signature: "Signature",
       exp: "exp · expiration",
       nbf: "nbf · not before",
       alg: "alg · algorithm",
       details: {
-        sigMatch: "{alg} · matches the key",
-        sigMismatch: "{alg} · doesn't match the key",
-        sigSkipped: "No key, skipped",
-        sigPending: "Checking…",
-        sigUnavailable: "Can't be checked",
         expired: "Expired {relative}",
         expiresIn: "Expires {relative}",
         expNotSet: "Not set, never expires",

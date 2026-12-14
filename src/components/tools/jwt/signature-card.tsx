@@ -2,8 +2,6 @@
 
 import { JwtCard } from "@/components/tools/jwt/jwt-card"
 import { SecretInput } from "@/components/tools/jwt/secret-input"
-import { TONE } from "@/components/tools/jwt/tones"
-import type { SignatureState } from "@/components/tools/jwt/use-signature-check"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
@@ -11,35 +9,22 @@ import { useDict } from "@/i18n/context"
 import { isSupportedAlg, isSymmetric } from "@/lib/jwt"
 import { cn, monoField } from "@/lib/utils"
 
-/** 密钥框下方右端的一行结论，和上面的结论卡片说的是同一件事，只是贴着输入框、不用抬眼 */
-function KeyStatus({ signature }: { signature: SignatureState }) {
-  const text = useDict().jwtTool.signature
-  if (signature.kind === "valid") {
-    return <span className={TONE.good.ink}>✓ {text.matched}</span>
-  }
-  if (signature.kind === "invalid") {
-    return <span className={TONE.bad.ink}>✕ {text.mismatched}</span>
-  }
-  if (signature.kind === "pending") {
-    return <span className="text-muted-foreground">{text.verifying}</span>
-  }
-  return null
-}
-
 export function SignatureCard({
   alg,
   secret,
   onSecretChange,
   base64Secret,
   onBase64SecretChange,
-  signature,
+  summary,
+  checks,
 }: {
   alg: string | undefined
   secret: string
   onSecretChange: (value: string) => void
   base64Secret: boolean
   onBase64SecretChange: (value: boolean) => void
-  signature: SignatureState
+  summary: React.ReactNode
+  checks: React.ReactNode
 }) {
   const dict = useDict()
   const text = dict.jwtTool.signature
@@ -49,10 +34,11 @@ export function SignatureCard({
 
   return (
     <JwtCard segment="signature" label={text.title}>
+      {summary}
       <div className="flex flex-col gap-3 px-4 py-3.5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-muted-foreground text-xs">{text.algorithm}</span>
-          <span className="bg-muted dark:bg-surface-hover rounded-[7px] px-2.5 py-1 font-mono text-[11.5px]">
+          <span className="bg-muted/60 rounded-full px-2 py-0.5 font-mono text-[11px]">
             {alg ?? "—"}
           </span>
           <span className="text-muted-foreground text-[11.5px]">{text.fromHeader}</span>
@@ -98,13 +84,11 @@ export function SignatureCard({
               ) : (
                 <span className="text-muted-foreground">{text.publicNote}</span>
               )}
-              <span className="ml-auto" aria-hidden>
-                <KeyStatus signature={signature} />
-              </span>
             </div>
           </div>
         ) : null}
       </div>
+      <div className="border-t">{checks}</div>
     </JwtCard>
   )
 }

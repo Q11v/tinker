@@ -32,7 +32,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className={cn("bg-surface-sunken flex items-center", SIZES[size].track, className)}
+      className={cn("bg-surface-sunken flex items-center border", SIZES[size].track, className)}
     >
       {options.map((option) => (
         <button
@@ -41,11 +41,11 @@ export function SegmentedControl<T extends string>({
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
           className={cn(
-            "transition-colors",
+            "relative cursor-pointer transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full",
             SIZES[size].item,
             value === option.value
-              ? "text-foreground shadow-segment bg-white font-medium dark:bg-white/14 dark:shadow-none"
-              : "text-muted-foreground hover:text-foreground"
+              ? "text-accent-cool bg-accent-cool/10 font-medium after:bg-accent-cool"
+              : "text-muted-foreground hover:bg-surface-hover hover:text-foreground"
           )}
         >
           {option.label}

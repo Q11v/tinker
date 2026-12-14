@@ -2,7 +2,6 @@
 
 import { Check, Minus, X } from "lucide-react"
 
-import type { SignatureState } from "@/components/tools/jwt/use-signature-check"
 import { TONE } from "@/components/tools/jwt/tones"
 import { LOCALE_HTML_LANG } from "@/i18n/config"
 import { useI18n } from "@/i18n/context"
@@ -23,14 +22,12 @@ interface Row {
   detail: string
 }
 
-/** 逐项检查：签名 / exp / nbf / alg，每项一行，右端是翻成人话的细节 */
+/** 声明和算法检查；签名结论统一在面板顶部展示。 */
 export function ChecksList({
-  signature,
   checks,
   alg,
   nowSeconds,
 }: {
-  signature: SignatureState
   checks: ClaimCheck[]
   alg: string | undefined
   nowSeconds: number
@@ -40,33 +37,6 @@ export function ChecksList({
   const details = text.details
   const bcp47 = LOCALE_HTML_LANG[locale]
   const relative = (seconds: number) => formatRelative(seconds, nowSeconds, bcp47)
-  const algName = alg ?? "—"
-
-  const signatureRow: Row = (() => {
-    const base = { key: "signature", name: text.signature }
-    switch (signature.kind) {
-      case "valid":
-        return { ...base, status: "pass", detail: format(details.sigMatch, { alg: algName }) }
-      case "invalid":
-        return {
-          ...base,
-          status: "fail",
-          detail:
-            signature.error.code === "signatureMismatch"
-              ? format(details.sigMismatch, { alg: algName })
-              : details.sigUnavailable,
-        }
-      case "skipped":
-        return { ...base, status: "skip", detail: details.sigSkipped }
-      case "pending":
-        return { ...base, status: "skip", detail: details.sigPending }
-      case "none":
-        return { ...base, status: "fail", detail: details.sigUnavailable }
-      case "unsupported":
-        return { ...base, status: "skip", detail: details.sigUnavailable }
-    }
-  })()
-
   const exp = checks.find((check) => check.kind === "exp")
   const expRow: Row = {
     key: "exp",
@@ -105,10 +75,10 @@ export function ChecksList({
           : { status: "fail", detail: format(details.algUnsupported, { alg }) }),
   }
 
-  const rows = [signatureRow, expRow, nbfRow, algRow]
+  const rows = [expRow, nbfRow, algRow]
 
   return (
-    <ul className="bg-surface flex flex-col gap-0.5 rounded-[16px] border px-2.5 py-2">
+    <ul className="flex flex-col gap-0.5 px-2.5 py-2">
       {rows.map((row) => {
         const mark = MARK[row.status]
         const Icon = mark.icon

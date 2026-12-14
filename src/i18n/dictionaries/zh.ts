@@ -441,22 +441,13 @@ export const zh = {
       base64Secret: "Base64 编码的密钥",
       show: "显示",
       hide: "隐藏",
-      matched: "与签名匹配",
-      mismatched: "与签名不匹配",
-      verifying: "校验中…",
     },
 
     checks: {
-      signature: "签名",
       exp: "exp 过期时间",
       nbf: "nbf 生效时间",
       alg: "alg 算法",
       details: {
-        sigMatch: "{alg} · 与密钥匹配",
-        sigMismatch: "{alg} · 与密钥不匹配",
-        sigSkipped: "未提供密钥，跳过",
-        sigPending: "校验中…",
-        sigUnavailable: "无法校验",
         expired: "已于{relative}过期",
         expiresIn: "{relative}过期",
         expNotSet: "未设置，永不过期",
